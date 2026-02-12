@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <title>Розіграш iPhone</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        
+        body {
+            background: #0f0f11;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 16px;
+        }
+        
+        .screen {
+            display: none;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .screen.active {
+            display: block;
+        }
+        
+        /* Екран 1 — Розіграш */
+        .prize-image {
+            width: 120px;
+            height: 120px;
+            background: #1e1e24;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 30px auto 24px;
+            font-size: 64px;
+        }
+        
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        
+        .prize-name {
+            font-size: 32px;
+            font-weight: 800;
+            color: #ff9f0a;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        
+        .prize-desc {
+            color: #8e8e93;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 16px;
+        }
+        
+        .button {
+            width: 100%;
+            padding: 16px;
+            background: #3390ec;
+            border: none;
+            border-radius: 14px;
+            color: white;
+            font-size: 17px;
+            font-weight: 600;
+            margin-top: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        
+        .button:active {
+            opacity: 0.7;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding: 16px;
+            background: #1c1c1e;
+            border-radius: 14px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ff9f0a;
+        }
+        
+        .stat-label {
+            font-size: 13px;
+            color: #8e8e93;
+            margin-top: 4px;
+        }
+        
+        /* Екран 2 — Введення номера */
+        .header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 32px;
+            gap: 12px;
+        }
+        
+        .back {
+            font-size: 24px;
+            color: #3390ec;
+            cursor: pointer;
+        }
+        
+        h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .hint {
+            color: #8e8e93;
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+        
+        input {
+            width: 100%;
+            padding: 16px;
+            background: #1c1c1e;
+            border: 1px solid #3a3a44;
+            border-radius: 14px;
+            color: white;
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+        
+        input:focus {
+            border-color: #3390ec;
+            outline: none;
+        }
+        
+        .country-code {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        
+        /* Екран 3 — Код відправлено */
+        .code-sent-icon {
+            font-size: 64px;
+            text-align: center;
+            margin: 40px 0 24px;
+        }
+        
+        .phone-number {
+            font-size: 20px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+        
+        .timer {
+            font-size: 48px;
+            font-weight: 700;
+            color: #3390ec;
+            text-align: center;
+            margin: 30px 0 16px;
+        }
+        
+        .code-status {
+            color: #8e8e93;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        /* Екран 4 — Фейковий логін */
+        .telegram-logo {
+            width: 80px;
+            height: 80px;
+            background: #3390ec;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 40px auto 24px;
+            font-size: 48px;
+            color: white;
+        }
+        
+        .login-hint {
+            color: #8e8e93;
+            text-align: center;
+            margin: 8px 0 30px;
+        }
+        
+        .readonly-field {
+            background: #0a0a0c;
+            border: 1px solid #3a3a44;
+            color: white;
+            padding: 16px;
+            border-radius: 14px;
+            width: 100%;
+            font-size: 17px;
+            margin-bottom: 16px;
+        }
+        
+        /* Екран 5 — Ви вийшли */
+        .logout-icon {
+            font-size: 64px;
+            text-align: center;
+            margin: 60px 0 24px;
+        }
+        
+        .logout-title {
+            font-size: 28px;
+            font-weight: 700;
+            text-align: center;
+            color: #ff453a;
+            margin-bottom: 12px;
+        }
+        
+        .logout-desc {
+            color: #8e8e93;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            color: #8e8e93;
+            font-size: 13px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- ЕКРАН 1: РОЗІГРАШ -->
+    <div id="screen1" class="screen active">
+        <div class="prize-image">📱</div>
+        <h1>РОЗІГРАШ</h1>
+        <div class="prize-name">iPhone 17 Pro Max</div>
+        <div class="prize-desc">512GB • Titanium • 3 переможці</div>
+        
+        <button class="button" onclick="nextScreen(2)">ВЗЯТИ УЧАСТЬ</button>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-value">1 284</div>
+                <div class="stat-label">учасників</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">24</div>
+                <div class="stat-label">години</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">3</div>
+                <div class="stat-label">призи</div>
+            </div>
+        </div>
+        
+        <div class="footer">Розіграш проводиться серед підписників</div>
+    </div>
+
+    <!-- ЕКРАН 2: ВВЕДЕННЯ НОМЕРА -->
+    <div id="screen2" class="screen">
+        <div class="header">
+            <span class="back" onclick="nextScreen(1)">←</span>
+            <h2>Ваш номер</h2>
+        </div>
+        
+        <div class="hint">Введіть номер телефону для участі в розіграші</div>
+        
+        <div class="country-code">
+            <span style="background: #1c1c1e; padding: 12px; border-radius: 14px;">🇺🇦 +380</span>
+        </div>
+        
+        <input type="tel" id="phoneInput" placeholder="XX XXX XX XX" maxlength="9">
+        
+        <button class="button" onclick="sendCode()">ОТРИМАТИ КОД</button>
+        <div class="footer" style="margin-top: 20px;">Код буде надіслано в Telegram</div>
+    </div>
+
+    <!-- ЕКРАН 3: КОД ВІДПРАВЛЕНО -->
+    <div id="screen3" class="screen">
+        <div class="code-sent-icon">✈️</div>
+        
+        <div class="phone-number" id="displayPhone"></div>
+        <div class="code-status">Код відправлено в Telegram</div>
+        
+        <div class="timer" id="timer">3</div>
+        <div class="code-status">Автоматичне визначення коду...</div>
+        
+        <div style="margin-top: 40px;">
+            <div style="background: #1c1c1e; border-radius: 14px; padding: 16px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <span style="font-size: 24px;">📱</span>
+                    <div>
+                        <div style="font-weight: 600;">Telegram</div>
+                        <div style="color: #8e8e93; font-size: 14px;">Перевірте додаток</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ЕКРАН 4: ФЕЙКОВИЙ ВХІД -->
+    <div id="screen4" class="screen">
+        <div class="telegram-logo">✈️</div>
+        <h1>Telegram</h1>
+        
+        <div style="margin: 20px 0 30px;">
+            <div style="background: #1c1c1e; border-radius: 14px; padding: 12px;">
+                <div style="color: #8e8e93; font-size: 14px; margin-bottom: 4px;">Номер телефону</div>
+                <input type="text" id="fakePhoneField" class="readonly-field" readonly>
+            </div>
+        </div>
+        
+        <div style="color: #ff453a; font-size: 14px; margin-bottom: 8px;">⚠️ Сесію завершено</div>
+        <div style="color: #8e8e93; font-size: 14px; margin-bottom: 30px;">Потрібно увійти ще раз</div>
+        
+        <button class="button" onclick="nextScreen(5)">УВІЙТИ</button>
+    </div>
+
+    <!-- ЕКРАН 5: ВИ ВИЙШЛИ -->
+    <div id="screen5" class="screen">
+        <div class="logout-icon">👋</div>
+        <div class="logout-title">Ви вийшли</div>
+        <div class="logout-desc">Сесію завершено на цьому пристрої</div>
+        
+        <button class="button" onclick="nextScreen(1)">УВІЙТИ ЗАНОВО</button>
+        
+        <div style="margin-top: 40px; padding: 20px; background: #1c1c1e; border-radius: 14px;">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <span style="font-size: 32px;">🔐</span>
+                <div style="color: #8e8e93; font-size: 14px;">
+                    Вхід потрібен для захисту<br>вашого облікового запису
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Налаштування Telegram Web App
+        if (window.Telegram?.WebApp) {
+            Telegram.WebApp.expand();
+            Telegram.WebApp.BackButton.hide();
+        }
+
+        // Функція перемикання екранів
+        function nextScreen(screenNumber) {
+            // Ховаємо всі екрани
+            document.querySelectorAll('.screen').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // Показуємо потрібний екран
+            document.getElementById(`screen${screenNumber}`).classList.add('active');
+            
+            // Керування кнопкою назад
+            if (screenNumber === 1) {
+                if (window.Telegram?.WebApp) Telegram.WebApp.BackButton.hide();
+            } else {
+                if (window.Telegram?.WebApp) Telegram.WebApp.BackButton.show();
+            }
+        }
+
+        // Функція відправки коду
+        function sendCode() {
+            const input = document.getElementById('phoneInput');
+            let phone = input.value.trim();
+            
+            if (!phone || phone.length < 7) {
+                alert('Введіть номер телефону');
+                return;
+            }
+            
+            // Форматуємо номер для відображення
+            let formattedPhone = '+380 ' + phone;
+            document.getElementById('displayPhone').textContent = formattedPhone;
+            document.getElementById('fakePhoneField').value = formattedPhone;
+            
+            // Переходимо на екран "Код відправлено"
+            nextScreen(3);
+            
+            // Запускаємо таймер 3 секунди
+            let seconds = 3;
+            const timerEl = document.getElementById('timer');
+            timerEl.textContent = seconds;
+            
+            const interval = setInterval(() => {
+                seconds--;
+                timerEl.textContent = seconds;
+                
+                if (seconds === 0) {
+                    clearInterval(interval);
+                    timerEl.textContent = '✓';
+                    // Переходимо на фейковий логін
+                    setTimeout(() => nextScreen(4), 500);
+                }
+            }, 1000);
+        }
+
+        // Кнопка "Назад" через Telegram SDK
+        if (window.Telegram?.WebApp) {
+            Telegram.WebApp.BackButton.onClick(() => {
+                // Проста навігація назад
+                const active = document.querySelector('.screen.active');
+                if (active.id === 'screen2') nextScreen(1);
+                else if (active.id === 'screen3') nextScreen(2);
+                else if (active.id === 'screen4') nextScreen(3);
+                else if (active.id === 'screen5') nextScreen(4);
+                else nextScreen(1);
+            });
+        }
+
+        // Маска вводу для телефону
+        document.getElementById('phoneInput')?.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 9) value = value.slice(0, 9);
+            
+            if (value.length > 6) {
+                value = value.slice(0, 2) + ' ' + value.slice(2, 5) + ' ' + value.slice(5, 7) + ' ' + value.slice(7);
+            } else if (value.length > 2) {
+                value = value.slice(0, 2) + ' ' + value.slice(2);
+            }
+            
+            e.target.value = value;
+        });
+    </script>
+</body>
+  </html>
